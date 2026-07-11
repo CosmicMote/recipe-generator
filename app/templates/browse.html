@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Saved Recipes{% endblock %}
+{% block content %}
+<section class="browse-panel">
+  <p class="eyebrow">Your cookbook</p>
+  <h1>Saved Recipes</h1>
+  <form method="get" class="filter-form">
+    <label for="meal_type">Filter:</label>
+    <select name="meal_type" id="meal_type" onchange="this.form.submit()">
+      <option value="" {% if not meal_type %}selected{% endif %}>All</option>
+      <option value="breakfast" {% if meal_type == 'breakfast' %}selected{% endif %}>Breakfast</option>
+      <option value="lunch" {% if meal_type == 'lunch' %}selected{% endif %}>Lunch</option>
+      <option value="dinner" {% if meal_type == 'dinner' %}selected{% endif %}>Dinner</option>
+    </select>
+  </form>
+
+  {% if recipes %}
+  <ul class="recipe-grid">
+    {% for recipe in recipes %}
+    <li class="recipe-card-thumb recipe-card-thumb--{{ recipe.meal_type }}">
+      <a href="/recipes/{{ recipe.id }}">
+        <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}">
+        <span class="badge badge-{{ recipe.meal_type }}">{{ recipe.meal_type }}</span>
+        <h3>{{ recipe.title }}</h3>
+        <p>{{ recipe.total_time_minutes }} min</p>
+      </a>
+      <button class="delete-btn" data-recipe-id="{{ recipe.id }}">Delete</button>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-state">No saved recipes yet. <a href="/">Generate one!</a></p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="/static/js/browse.js"></script>
+{% endblock %}

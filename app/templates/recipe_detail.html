@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+<section id="result"></section>
+<script type="application/json" id="recipe-data">{{ recipe_json | safe }}</script>
+{% endblock %}
+{% block scripts %}
+<script type="module">
+  import { renderRecipeCard } from '/static/js/recipe-card.js';
+  const data = JSON.parse(document.getElementById('recipe-data').textContent);
+  renderRecipeCard(data, document.getElementById('result'), { saved: true, id: {{ recipe.id }} });
+</script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Generate a Recipe{% endblock %}
+{% block content %}
+<section class="generate-panel">
+  <p class="eyebrow">Fresh ideas, ready in minutes</p>
+  <h1>What are we cooking?</h1>
+  <div class="meal-picker">
+    <label class="meal-option">
+      <input type="radio" name="meal_type" value="breakfast" checked>
+      <span class="meal-card">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6M18.5 18.5l-1.6-1.6M7.1 7.1 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Breakfast</span>
+      </span>
+    </label>
+    <label class="meal-option">
+      <input type="radio" name="meal_type" value="lunch">
+      <span class="meal-card">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M2.5 12h19M12 12V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Lunch</span>
+      </span>
+    </label>
+    <label class="meal-option">
+      <input type="radio" name="meal_type" value="dinner">
+      <span class="meal-card">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 3a6.5 6.5 0 1 0 6.4 7.6A5.5 5.5 0 0 1 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span>Dinner</span>
+      </span>
+    </label>
+  </div>
+  <div class="option-picker">
+    <div class="option-field">
+      <label for="cuisine-select">Cuisine</label>
+      <select id="cuisine-select">
+        <option value="">Surprise me</option>
+        {% for cuisine in cuisines %}
+        <option value="{{ cuisine }}">{{ cuisine }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="option-field">
+      <label for="protein-select">Protein</label>
+      <select id="protein-select">
+        <option value="">Surprise me</option>
+        {% for protein in proteins %}
+        <option value="{{ protein }}">{{ protein }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="option-field">
+      <label for="style-select">Cooking style</label>
+      <select id="style-select">
+        <option value="">Surprise me</option>
+        {% for style in cooking_styles %}
+        <option value="{{ style }}">{{ style }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <button id="generate-btn" type="button">Generate Recipe</button>
+  <div id="error-banner" class="error-banner" hidden></div>
+  <div id="loading" class="loading" hidden role="status" aria-live="polite">
+    <img src="/static/img/spinner.svg" alt="" class="spinner">
+    <span id="loading-text">Cooking up a recipe&hellip;</span>
+  </div>
+</section>
+<section id="result"></section>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="/static/js/generate.js"></script>
+{% endblock %}
