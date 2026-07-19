@@ -33,7 +33,7 @@ Open http://127.0.0.1:8000/
 cp .env.example .env   # then fill in your API keys as above
 
 docker build -t recipe-generator .
-docker run --rm -p 8000:8000 \
+docker run -d --restart unless-stopped -p 8000:8000 \
   --env-file .env \
   -v "$(pwd)/data:/app/data" \
   recipe-generator
