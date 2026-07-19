@@ -27,6 +27,23 @@ uvicorn app.main:app --reload --port 8000
 
 Open http://127.0.0.1:8000/
 
+## Run with Docker
+
+```bash
+cp .env.example .env   # then fill in your API keys as above
+
+docker build -t recipe-generator .
+docker run --rm -p 8000:8000 \
+  --env-file .env \
+  -v "$(pwd)/data:/app/data" \
+  recipe-generator
+```
+
+Open http://127.0.0.1:8000/
+
+The `-v` mount persists `data/recipes.db` on your host so saved recipes survive
+container restarts; drop it if you don't need persistence.
+
 ## Notes
 
 - Without `ANTHROPIC_API_KEY`, recipe generation fails with a friendly error, but
