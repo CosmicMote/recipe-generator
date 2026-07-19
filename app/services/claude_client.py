@@ -133,6 +133,11 @@ across requests matters. Only deviate from a suggested element if it genuinely d
 fit the meal type (e.g. skip "soup" for a handheld breakfast), and in that case pick a
 sensible substitute yourself.
 
+If a request includes a specific dish request from the user (e.g. "a good burger",
+"chicken sandwich"), that request takes priority over everything else - the cuisine/
+protein/cooking-style inspiration becomes optional accent only, and should be ignored
+wherever it would conflict with what the user specifically asked for.
+
 If a request lists recently saved dishes to avoid repeating, treat that as a firm
 constraint, not just soft inspiration - the new recipe must be distinctly different from
 every dish in that list.
@@ -150,6 +155,7 @@ def generate_recipe(
     cuisine: str | None = None,
     protein: str | None = None,
     cooking_style: str | None = None,
+    hint: str | None = None,
     recent_titles: list[str] | None = None,
 ) -> GeneratedRecipe:
     if not settings.anthropic_api_key:
@@ -171,6 +177,11 @@ def generate_recipe(
             f"cuisine, featuring {chosen_protein} as the main protein, prepared "
             f"{chosen_style} style."
         )
+        if hint and hint.strip():
+            user_message += (
+                f"\n\nSpecific request from the user: \"{hint.strip()}\". This takes "
+                f"priority over the cuisine/protein/cooking-style inspiration above."
+            )
         if recent_titles:
             user_message += (
                 f"\n\nRecently saved {meal_type} recipes to avoid repeating (make this "

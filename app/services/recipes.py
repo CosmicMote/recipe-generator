@@ -7,6 +7,7 @@ def generate_recipe_with_image(
     cuisine: str | None = None,
     protein: str | None = None,
     cooking_style: str | None = None,
+    hint: str | None = None,
     recent_titles: list[str] | None = None,
 ) -> RecipeCreate:
     recipe = claude_client.generate_recipe(
@@ -14,6 +15,7 @@ def generate_recipe_with_image(
         cuisine=cuisine,
         protein=protein,
         cooking_style=cooking_style,
+        hint=hint,
         recent_titles=recent_titles,
     )
     image = unsplash_client.search_photo(recipe.image_search_query)

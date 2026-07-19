@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app import db
 from app.models import MealType, RecipeCreate, RecipeOut, RecipeSummary, RecipeUpdate
@@ -16,6 +16,7 @@ class GenerateRequest(BaseModel):
     cuisine: str | None = None
     protein: str | None = None
     cooking_style: str | None = None
+    hint: str | None = Field(default=None, max_length=200)
 
 
 @router.post("/generate", response_model=RecipeCreate)
@@ -30,6 +31,7 @@ def generate(request: GenerateRequest) -> RecipeCreate:
             cuisine=request.cuisine,
             protein=request.protein,
             cooking_style=request.cooking_style,
+            hint=request.hint,
             recent_titles=recent_titles,
         )
     except RecipeGenerationError as exc:

@@ -25,8 +25,11 @@ function pickLoadingMessage() {
   return LOADING_MESSAGES[Math.floor(Math.random() * LOADING_MESSAGES.length)];
 }
 
-generateBtn.addEventListener('click', async () => {
+const hintInput = document.getElementById('hint-input');
+
+async function generateRecipe() {
   const mealType = document.querySelector('input[name="meal_type"]:checked').value;
+  const hint = document.getElementById('hint-input').value.trim() || null;
   const cuisine = document.getElementById('cuisine-select').value || null;
   const protein = document.getElementById('protein-select').value || null;
   const cookingStyle = document.getElementById('style-select').value || null;
@@ -43,6 +46,7 @@ generateBtn.addEventListener('click', async () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         meal_type: mealType,
+        hint,
         cuisine,
         protein,
         cooking_style: cookingStyle,
@@ -60,5 +64,14 @@ generateBtn.addEventListener('click', async () => {
   } finally {
     loading.hidden = true;
     generateBtn.disabled = false;
+  }
+}
+
+generateBtn.addEventListener('click', generateRecipe);
+
+hintInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    generateRecipe();
   }
 });
