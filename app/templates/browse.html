@@ -18,7 +18,7 @@
   <ul class="recipe-grid">
     {% for recipe in recipes %}
     <li class="recipe-card-thumb recipe-card-thumb--{{ recipe.meal_type }}">
-      <a href="/recipes/{{ recipe.id }}">
+      <a href="{{ base_path }}/recipes/{{ recipe.id }}">
         <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}">
         <span class="badge badge-{{ recipe.meal_type }}">{{ recipe.meal_type }}</span>
         <h3>{{ recipe.title }}</h3>
@@ -29,10 +29,10 @@
     {% endfor %}
   </ul>
   {% else %}
-  <p class="empty-state">No saved recipes yet. <a href="/">Generate one!</a></p>
+  <p class="empty-state">No saved recipes yet. <a href="{{ base_path }}/">Generate one!</a></p>
   {% endif %}
 </section>
 {% endblock %}
 {% block scripts %}
-<script type="module" src="/static/js/browse.js"></script>
+<script type="module" src="{{ base_path }}/static/js/browse.js"></script>
 {% endblock %}

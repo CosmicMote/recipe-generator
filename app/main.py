@@ -4,6 +4,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.config import settings
 from app.db import init_db
 from app.routes import api, pages
 
@@ -17,6 +18,10 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Recipe Generator", lifespan=lifespan)
-app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
-app.include_router(pages.router)
-app.include_router(api.router)
+app.mount(
+    f"{settings.base_path}/static",
+    StaticFiles(directory=str(BASE_DIR / "static")),
+    name="static",
+)
+app.include_router(pages.router, prefix=settings.base_path)
+app.include_router(api.router, prefix=settings.base_path)

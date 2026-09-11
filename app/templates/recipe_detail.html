@@ -6,7 +6,7 @@
 {% endblock %}
 {% block scripts %}
 <script type="module">
-  import { renderRecipeCard } from '/static/js/recipe-card.js';
+  import { renderRecipeCard } from '{{ base_path }}/static/js/recipe-card.js';
   const data = JSON.parse(document.getElementById('recipe-data').textContent);
   renderRecipeCard(data, document.getElementById('result'), { saved: true, id: {{ recipe.id }} });
 </script>

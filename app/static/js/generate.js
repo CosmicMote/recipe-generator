@@ -1,5 +1,7 @@
 import { renderRecipeCard } from './recipe-card.js';
 
+const BASE_PATH = window.BASE_PATH || '';
+
 const generateBtn = document.getElementById('generate-btn');
 const errorBanner = document.getElementById('error-banner');
 const loading = document.getElementById('loading');
@@ -41,7 +43,7 @@ async function generateRecipe() {
   loadingText.textContent = pickLoadingMessage();
 
   try {
-    const response = await fetch('/api/recipes/generate', {
+    const response = await fetch(`${BASE_PATH}/api/recipes/generate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

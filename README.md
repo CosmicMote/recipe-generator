@@ -44,6 +44,18 @@ Open http://127.0.0.1:8000/
 The `-v` mount persists `data/recipes.db` on your host so saved recipes survive
 container restarts; drop it if you don't need persistence.
 
+## Running behind a reverse proxy
+
+If the app is served under a URL path prefix (e.g. `https://example.com/recipes/`
+via a reverse proxy that forwards the full path without stripping it), set `BASE_PATH`
+so generated links, static assets, and API calls all account for the prefix:
+
+```bash
+BASE_PATH=/recipes
+```
+
+Leave it unset (the default) to run the app at the root of the URL.
+
 ## Notes
 
 - Without `ANTHROPIC_API_KEY`, recipe generation fails with a friendly error, but

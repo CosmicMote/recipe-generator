@@ -4,6 +4,7 @@ from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 
 from app import db
+from app.config import settings
 from app.models import MealType
 from app.services.claude_client import COOKING_STYLES, CUISINES, PROTEINS
 
@@ -11,6 +12,7 @@ router = APIRouter()
 templates = Jinja2Templates(
     directory=str(Path(__file__).resolve().parent.parent / "templates")
 )
+templates.env.globals["base_path"] = settings.base_path
 
 
 @router.get("/")

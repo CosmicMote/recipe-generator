@@ -71,12 +71,12 @@
   <button id="generate-btn" type="button">Generate Recipe</button>
   <div id="error-banner" class="error-banner" hidden></div>
   <div id="loading" class="loading" hidden role="status" aria-live="polite">
-    <img src="/static/img/spinner.svg" alt="" class="spinner">
+    <img src="{{ base_path }}/static/img/spinner.svg" alt="" class="spinner">
     <span id="loading-text">Cooking up a recipe&hellip;</span>
   </div>
 </section>
 <section id="result"></section>
 {% endblock %}
 {% block scripts %}
-<script type="module" src="/static/js/generate.js"></script>
+<script type="module" src="{{ base_path }}/static/js/generate.js"></script>
 {% endblock %}

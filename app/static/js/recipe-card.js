@@ -1,3 +1,5 @@
+const BASE_PATH = window.BASE_PATH || '';
+
 export function scaleQuantity(quantity, baseServings, servings) {
   if (quantity == null) return null;
   return Math.round(quantity * (servings / baseServings) * 100) / 100;
@@ -42,7 +44,7 @@ export function renderRecipeCard(recipe, container, { saved = false, id = null }
 
   function renderImageHtml() {
     const image = recipe.image || {};
-    const url = image.url || '/static/img/placeholder.svg';
+    const url = image.url || `${BASE_PATH}/static/img/placeholder.svg`;
     let html = `<div class="recipe-image">
       <img src="${escapeHtml(url)}" alt="${escapeHtml(recipe.title)}">`;
     if (image.source === 'unsplash') {
@@ -172,7 +174,7 @@ export function renderRecipeCard(recipe, container, { saved = false, id = null }
     statusEl.textContent = '';
 
     try {
-      const response = await fetch(`/api/recipes/${id}`, {
+      const response = await fetch(`${BASE_PATH}/api/recipes/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -207,14 +209,14 @@ export function renderRecipeCard(recipe, container, { saved = false, id = null }
         saveBtn.disabled = true;
         saveBtn.textContent = 'Saving…';
         try {
-          const response = await fetch('/api/recipes', {
+          const response = await fetch(`${BASE_PATH}/api/recipes`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(recipe),
           });
           if (!response.ok) throw new Error('Failed to save recipe');
           const savedRecipe = await response.json();
-          statusEl.innerHTML = `Saved! <a href="/recipes/${savedRecipe.id}">View saved recipe</a>`;
+          statusEl.innerHTML = `Saved! <a href="${BASE_PATH}/recipes/${savedRecipe.id}">View saved recipe</a>`;
           saveBtn.remove();
         } catch (err) {
           statusEl.textContent = 'Could not save recipe. Please try again.';
@@ -228,9 +230,9 @@ export function renderRecipeCard(recipe, container, { saved = false, id = null }
     if (deleteBtn) {
       deleteBtn.addEventListener('click', async () => {
         if (!window.confirm('Delete this saved recipe?')) return;
-        const response = await fetch(`/api/recipes/${id}`, { method: 'DELETE' });
+        const response = await fetch(`${BASE_PATH}/api/recipes/${id}`, { method: 'DELETE' });
         if (response.ok || response.status === 404) {
-          window.location.href = '/recipes';
+          window.location.href = `${BASE_PATH}/recipes`;
         } else {
           statusEl.textContent = 'Could not delete recipe. Please try again.';
         }
